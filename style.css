@@ -1,0 +1,333 @@
+:root {
+    /* Perpaduan Warna Dark & Sweet */
+    --primary: #ffb100;       /* Kuning Amber yang manis */
+    --primary-hover: #e69f00;
+    --bg-dark: #0f172a;      /* Midnight Blue sangat gelap */
+    --bg-card: #1e293b;      /* Slate Blue untuk kartu */
+    --text-main: #f8fafc;    /* Putih bersih untuk teks utama */
+    --text-muted: #94a3b8;   /* Abu-abu lembut untuk teks bantuan */
+    --accent: #f43f5e;        /* Sentuhan Rose untuk aksen tambahan */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body { 
+    background-color: var(--bg-dark); 
+    color: var(--text-main); 
+    scroll-behavior: smooth; 
+}
+
+/* --- Navbar Estetik --- */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 5%; 
+    background: rgba(30, 41, 59, 0.8); /* Semi transparan */
+    backdrop-filter: blur(10px); /* Efek blur kaca */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    position: sticky; top: 0; z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo { font-size: 1.5rem; font-weight: bold; color: var(--text-main); }
+.logo span { color: var(--primary); }
+
+.search-bar { 
+    display: flex; 
+    background: #334155; 
+    border-radius: 20px; 
+    padding: 5px 15px; 
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.search-bar input { border: none; background: transparent; outline: none; padding: 8px; width: 250px; color: white; }
+.search-bar button { border: none; background: transparent; cursor: pointer; color: var(--primary); }
+
+/* Tombol Login Manis */
+.btn-login {
+    background: linear-gradient(45deg, var(--primary), #f59e0b);
+    color: #0f172a; 
+    border: none;
+    padding: 10px 20px; 
+    border-radius: 12px; 
+    font-weight: 600;
+    cursor: pointer; 
+    transition: 0.3s;
+}
+.btn-login:hover { transform: translateY(-2px); opacity: 0.9; }
+
+/* --- HERO SECTION (UPDATE UNTUK VIDEO) --- */
+.hero-container {
+    position: relative;
+    width: 100%;
+    height: 80vh; 
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 50px;
+    border-bottom: 2px solid var(--primary);
+    background-color: var(--bg-dark); 
+}
+
+/* Mengatur Video agar tampil kembali */
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: 0; 
+    object-fit: cover;
+    display: block; /* Diaktifkan kembali untuk video */
+}
+
+/* Overlay Transparan Gelap */
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.6); 
+    z-index: 1; 
+}
+
+/* Mengatur Konten Teks */
+.hero-content {
+    text-align: center;
+    color: white;
+    position: relative;
+    z-index: 2; /* Di atas overlay */
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.2rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    background: linear-gradient(to right, #fff, var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: slideUpFadeIn 1s ease-out; 
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    animation: fadeIn 1.5s ease-in;
+}
+
+/* --- Admin Panel --- */
+.container { padding: 0 5%; }
+
+.admin-panel {
+    margin-top: -50px; 
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 10;
+}
+
+.card-form {
+    background: var(--bg-card);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border: 1px solid var(--primary);
+}
+
+.card-form h3 { margin-bottom: 20px; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.form-grid input {
+    padding: 12px;
+    background: #334155;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+    color: white;
+}
+
+.btn-add {
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    padding: 12px;
+}
+
+/* --- Card Laptop Modern --- */
+.product-grid {
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px; 
+    padding-bottom: 40px;
+}
+
+.card {
+    background: var(--bg-card); 
+    border-radius: 15px; 
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: 0.3s ease-in-out;
+}
+
+.card:hover { 
+    transform: translateY(-8px); 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); 
+    border-color: var(--primary);
+}
+
+.card img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; }
+.card h3 { color: var(--text-main); margin-bottom: 5px; }
+.card p { color: var(--text-muted); font-size: 0.9rem; }
+
+.price { 
+    font-size: 1.4rem; 
+    font-weight: bold; 
+    color: var(--primary); 
+    margin: 15px 0; 
+}
+
+/* Tombol Beli di Card */
+.card .btn-login {
+    width: 100%;
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.card .btn-login:hover {
+    background: var(--primary);
+    color: #0f172a;
+}
+
+/* --- MODAL --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: var(--bg-card);
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+    animation: slideDown 0.4s ease-out;
+    border: 1px solid var(--primary);
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+.close:hover { color: var(--primary); }
+
+.input-group { margin-bottom: 15px; }
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    background: #334155;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    color: white;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: #0f172a;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* --- FOOTER ESTETIK --- */
+.main-footer {
+    background: var(--bg-card);
+    color: var(--text-main);
+    padding: 50px 0 20px 0;
+    margin-top: 50px;
+    border-top: 2px solid var(--primary);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.footer-section h4 {
+    color: var(--primary);
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.footer-section p {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.footer-section a {
+    color: var(--text-main);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-section a:hover {
+    color: var(--primary);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.footer-section i {
+    margin-right: 8px;
+    color: var(--primary);
+}
+
+/* --- Animasi --- */
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes slideUpFadeIn {
+    0% { transform: translateY(30px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Penyesuaian Responsif untuk Mobile */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 2.2rem; }
+    .hero-container { height: 60vh; }
+}

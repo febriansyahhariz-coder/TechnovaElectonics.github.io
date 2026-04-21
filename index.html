@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuan Laptop - Jual Beli Laptop Second</title>
+
+    <meta property="og:title" content="Technova Electronics - Jual Beli Laptop Second Terpercaya">
+    <meta property="og:description" content="Temukan laptop berkualitas harga sahabat. Bergaransi dan terpercaya.">
+    <meta property="og:image" content="https://link-website-anda.com/path-ke-gambar-thumbnail.jpg">
+    <meta property="og:url" content="https://link-website-anda.com">
+    <meta property="og:type" content="website">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Technova Electronics">
+    <meta name="twitter:description" content="Solusi jual beli laptop second terpercaya dan bergaransi.">
+    <meta name="twitter:image" content="https://link-website-anda.com/path-ke-gambar-thumbnail.jpg">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🚀 Technova<span>Electonics</span></div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Cari laptop idamanmu...">
+            <button onclick="searchLaptop()"><i class="fa fa-search"></i></button>
+        </div>
+        <button class="btn-login" onclick="openModal()"><i class="fa fa-user"></i> Login</button>
+    </nav>
+
+    <header class="hero-container">
+        <video autoplay loop muted playsinline class="hero-video">
+            <source src="becground.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video> 
+        
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content container">
+            <h1>Temukan Laptop Berkualitas Harga Sahabat</h1>
+            <p>Solusi jual beli laptop second terpercaya dan bergaransi.</p>
+        </div>
+    </header>
+
+    <section id="adminSection" class="admin-panel container" style="display: none;">
+        <div class="card-form">
+            <h3><i class="fa fa-plus-circle"></i> Tambah Koleksi Laptop</h3>
+            <div class="form-grid">
+                <input type="text" id="inputNama" placeholder="Nama & Merk Laptop">
+                <input type="text" id="inputHarga" placeholder="Harga (Contoh: Rp 4.500.000)">
+                <input type="text" id="inputSpek" placeholder="Spesifikasi Singkat">
+                <input type="text" id="inputGambar" placeholder="Link URL Gambar Laptop">
+                <button onclick="tambahLaptop()" class="btn-add">Posting Laptop</button>
+            </div>
+            <button onclick="logout()" style="margin-top: 15px; background: #e74c3c; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">
+                <i class="fa fa-sign-out-alt"></i> Logout Admin
+            </button>
+        </div>
+    </section>
+
+    <main class="container">
+        <h2 class="section-title">Katalog Terkini</h2>
+        <div class="product-grid" id="productGrid">
+            </div>
+    </main>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 style="margin-bottom: 20px; text-align: center;">Selamat Datang Kembali</h2>
+            <form onsubmit="prosesLogin(event)">
+                <div class="input-group" style="margin-bottom: 15px;">
+                    <input type="text" placeholder="Username (admin)" required 
+                           style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                </div>
+                <div class="input-group" style="margin-bottom: 20px;">
+                    <input type="password" placeholder="Password (12345)" required 
+                           style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                </div>
+                <button type="submit" class="btn-submit" 
+                        style="width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                    Masuk ke Dashboard
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4><i class="fa fa-map-marker-alt"></i> Alamat Kami</h4>
+                <p>Pekanbaru panam Jl. Purwodadi, Gang ACL</p>
+            </div>
+            <div class="footer-section">
+                <h4><i class="fa fa-headset"></i> Layanan Pelanggan</h4>
+                <p><i class="fab fa-whatsapp"></i> Hubungi Whatsapp: <a href="https://wa.me/6282261610729" target="_blank">0812345678</a></p>
+            </div>
+            <div class="footer-section">
+                <h4><i class="fa fa-share-alt"></i> Media Sosial</h4>
+                <p><i class="fab fa-instagram"></i> Instagram: <a href="#">Technova_Electronics</a></p>
+                <p><i class="fab fa-tiktok"></i> TikTok: <a href="#">Technova_Electronics</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Technova Electronics</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
